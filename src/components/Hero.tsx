@@ -9,18 +9,13 @@ interface HeroProps {
   ready: boolean;
 }
 
-const HEADLINE: { text: string; bright: boolean }[][] = [
+const HEADLINE: { text: string; bright?: boolean }[][] = [
   [
     { text: "UX/UI", bright: true },
     { text: "Designer", bright: true },
-    { text: "Crafting", bright: false },
+    { text: "Crafting" },
   ],
-  [
-    { text: "Clean", bright: false },
-    { text: "&", bright: false },
-    { text: "Modern", bright: false },
-    { text: "Designs", bright: false },
-  ],
+  [{ text: "Clean" }, { text: "&" }, { text: "Modern" }, { text: "Designs" }],
 ];
 
 export default function Hero({ ready }: HeroProps) {
@@ -107,9 +102,7 @@ export default function Hero({ ready }: HeroProps) {
                   <span className="inline-block overflow-hidden align-bottom">
                     <span
                       className={`hero-word inline-block pb-[0.14em] -mb-[0.14em] ${
-                        w.bright
-                          ? "text-[color:var(--text-strong)]"
-                          : "text-[color-mix(in_srgb,var(--text-strong)_50%,var(--bg))]"
+                        w.bright ? "text-[color:var(--text-strong)]" : "grad-text"
                       }`}
                       style={hidden ? { opacity: 0 } : undefined}
                     >
